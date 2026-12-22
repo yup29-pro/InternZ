@@ -20,3 +20,16 @@ pubspec_overrides.yaml
 
 # Local GitHub Actions templates are not part of this repository.
 .github/workflows/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+config/google_client_secret.json
+
+# Stitch
+.stitch/
+stitch.json
