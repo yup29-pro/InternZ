@@ -1,3 +1,31 @@
+# Hackathon and project rules
+
+## HACKATHON RULES
+- Individual participation, one project submission.
+- Flutter only for the app. Serverpod must be the backend (APIs and database), deployed on Serverpod Cloud. Projects not deployed there are rejected.
+- Submission window is 20-26 Dec 2026. All work must be built within it.
+- Keep exactly the template's architecture: `hello_serverpod_server`, `hello_serverpod_client`, `hello_serverpod_flutter`. Do not rename or restructure these packages or move files between them.
+- The organizer confirmed external APIs are allowed (SerpApi for internships, an LLM API, a speech API), but Serverpod must stay the core of the project. Every feature must flow through Serverpod endpoints, the Serverpod database or Serverpod auth.
+
+## PROJECT: InternZ! ("Land your first internship on skills, not CGPA")
+- Flow: Splash -> 3 onboarding slides -> Sign up / Log in -> Profile Setup (new users only, bottom nav hidden until done) -> Home. Bottom nav: Home, Feed, Train, Profile.
+- Auth: start with Serverpod's own email and password authentication, with users stored in the Serverpod Postgres database. Google sign-in through Firebase is an optional later step that the user will request separately. Do NOT add Firebase now. Before implementing auth, check the Serverpod docs for the auth module that fits Serverpod 4.2.0, tell the user the plan, and wait for approval.
+- Internship data comes from SerpApi (Google Jobs). It is called only from the Serverpod server and cached in Postgres. The deployed plan is Starter, which has future calls DISABLED, so do not use scheduled future calls. Instead, the feed endpoint serves cached rows from Postgres and refreshes them from SerpApi only when the cache is older than a few hours. The Flutter app never calls SerpApi.
+- Train: voice mock interviews, with questions generated from the real job listing and LLM scoring done on the server. Text to speech uses `flutter_tts`. Speech to text uses on-device `speech_to_text` first.
+- There is NO CGPA field anywhere.
+- App display name is "InternZ!" in UI text, app title and README. Never use "!" in package names, folders, repo names or the Serverpod project ID (`internz-yashwanth`).
+
+## TECHNICAL RULES
+- Follow AGENTS.md: use the serverpod MCP tools, never edit generated code (`hello_serverpod_server/lib/src/generated` and the whole `hello_serverpod_client` package), and run the checklist after changes.
+- Change `.spy.yaml` models and endpoints, then let code generation run. Create migrations for database changes.
+- Follow the existing `Idea` model, `IdeaEndpoint` and Flutter screen pattern.
+- Keep the backend fast: paginate list endpoints, add indexes on searched columns, precompute match scores, cache hot reads, and never block a user request on a slow external API when cached data exists.
+- Secrets (SerpApi key, LLM key, speech key, tokens) must never be committed, hard-coded or placed in the Flutter app. Store them with `scloud password set` and read them on the server with `session.serverpod.getPassword`. Never print secrets in logs or chat.
+- Design follows the Google Stitch project "InternZ Internship App UI": dark theme only, background `#0A0A0A`, surface `#171717`, border `#262626`, lime `#C6FF3D` for primary actions and match %, violet `#7C5CFF` only for AI and voice features, text on lime is always `#0A0A0A`. Use one shared theme file, not hard-coded colors.
+- Do not push to GitHub, deploy to Serverpod Cloud, or run any `scloud` command unless explicitly asked. The user runs deploys and pushes themselves.
+- Do NOT start building any screens or features yet. Wait until the user confirms the Google Stitch MCP connection and tells you which screen to build first. For every screen built later, read its design from Stitch first and match it exactly.
+- Work one screen or feature at a time. Before large changes, state your plan and wait for approval.
+
 # Flutter & Serverpod project
 
 This project is a Flutter app (frontend) backed by a Serverpod server (backend). Always build the app's backend with Serverpod.
