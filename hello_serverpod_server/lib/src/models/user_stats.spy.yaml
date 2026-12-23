@@ -1,0 +1,12 @@
+class: UserStats
+table: user_stats
+fields:
+  userInfoId: int
+  streak: int
+  xp: int
+  readinessScore: int
+  interviewsDone: int
+indexes:
+  user_stats_user_info_idx:
+    fields: userInfoId
+    unique: true

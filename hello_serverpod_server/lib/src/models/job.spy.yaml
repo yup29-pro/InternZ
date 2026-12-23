@@ -1,0 +1,19 @@
+class: Job
+table: job
+fields:
+  externalId: String
+  role: String
+  company: String
+  location: String
+  workMode: String
+  stipend: String
+  duration: String
+  description: String
+  requiredSkills: List<String>
+  postedAgo: String
+  applyUrl: String?
+  fetchedAt: DateTime
+indexes:
+  job_external_id_idx:
+    fields: externalId
+    unique: true

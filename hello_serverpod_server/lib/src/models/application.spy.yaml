@@ -1,0 +1,11 @@
+class: Application
+table: application
+fields:
+  userInfoId: int
+  jobId: int
+  status: String
+  updatedAt: DateTime
+indexes:
+  application_user_job_idx:
+    fields: userInfoId, jobId
+    unique: true

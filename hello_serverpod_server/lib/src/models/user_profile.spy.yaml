@@ -1,0 +1,16 @@
+class: UserProfile
+table: user_profile
+fields:
+  userInfoId: int
+  name: String
+  college: String?
+  graduationYear: int?
+  skills: List<String>
+  targetRoles: List<String>
+  projectsJson: String
+  linksJson: String
+  profileComplete: bool
+indexes:
+  user_profile_user_info_idx:
+    fields: userInfoId
+    unique: true

@@ -1,5 +1,9 @@
 import 'dart:io';
+import 'dart:math';
 
+import 'package:serverpod/serverpod.dart' hide Serverpod;
+import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
 import 'src/cache_busting.dart';
@@ -11,6 +15,43 @@ void run(List<String> args) async {
   // Initialize Serverpod. The generated Serverpod class is already connected
   // with your project's generated code.
   final pod = Serverpod(args);
+
+  // Initialize Serverpod 4.2.0 email/password auth (no SMTP required in dev).
+  pod.initializeAuthServices(
+    tokenManagerBuilders: [
+      JwtConfigFromPasswords(),
+    ],
+    identityProviderBuilders: [
+      EmailIdpConfigFromPasswords(
+        registrationVerificationCodeGenerator: () =>
+            (100000 + Random.secure().nextInt(900000)).toString(),
+        passwordResetVerificationCodeGenerator: () =>
+            (100000 + Random.secure().nextInt(900000)).toString(),
+        sendRegistrationVerificationCode: (
+          session, {
+          required email,
+          required accountRequestId,
+          required verificationCode,
+          required transaction,
+        }) {
+          session.log(
+            '[InternZ Auth] Verification code for $email: $verificationCode',
+          );
+        },
+        sendPasswordResetVerificationCode: (
+          session, {
+          required email,
+          required passwordResetRequestId,
+          required verificationCode,
+          required transaction,
+        }) {
+          session.log(
+            '[InternZ Auth] Password reset code for $email: $verificationCode',
+          );
+        },
+      ),
+    ],
+  );
 
   // Serve all files in the web/static relative directory under /web.
   // These are used by the default web page.

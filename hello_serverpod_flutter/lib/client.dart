@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:hello_serverpod_client/hello_serverpod_client.dart';
+import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
 // When you are running the app on a physical device, you need to set the
@@ -12,18 +13,17 @@ import 'package:serverpod_flutter/serverpod_flutter.dart';
 //
 // Otherwise, the server URL is fetched from the assets/config.json file or
 // defaults to http://$localhost:8080/ if not found.
-final serverUrl = getServerUrl();
+const _defaultServerUrl = String.fromEnvironment(
+  'SERVER_URL',
+  defaultValue: 'https://internz-yashwanth.api.serverpod.space/',
+);
 
-/// Sets up a global client object that can be used to talk to the server from
-/// anywhere in our app. The client is generated from your server code
-/// and is set up to connect to a Serverpod running on a local server on
-/// the default port. You will need to modify this to connect to staging or
-/// production servers.
-/// In a larger app, you may want to use the dependency injection of your choice
-/// instead of using a global client object. This is just a simple example.
+/// Global Serverpod client and auth session manager.
 late final Client client;
 
 Future<void> initializeClient() async {
-  client = Client(await serverUrl)
-    ..connectivityMonitor = FlutterConnectivityMonitor();
+  client = Client(_defaultServerUrl)
+    ..connectivityMonitor = FlutterConnectivityMonitor()
+    ..authSessionManager = FlutterAuthSessionManager();
+  await client.authSessionManager.initialize();
 }

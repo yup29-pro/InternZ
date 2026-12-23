@@ -1,0 +1,11 @@
+class: InterviewSession
+table: interview_session
+fields:
+  userInfoId: int
+  roleTitle: String
+  difficulty: String
+  overallScore: int
+  createdAt: DateTime
+indexes:
+  interview_session_user_idx:
+    fields: userInfoId

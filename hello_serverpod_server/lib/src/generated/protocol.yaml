@@ -1,3 +1,29 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+interview:
+  - getSessions:
+  - startSession:
+  - getQuestions:
+  - submitAnswer:
+  - finishSession:
+jobs:
+  - getJobs:
+  - getTopMatches:
+  - saveApplication:
+  - getApplications:
+profile:
+  - getProfile:
+  - saveProfile:
+  - getStats:
+refreshJwtTokens:
+  - refreshAccessToken:
 idea:
   - create:
   - list:

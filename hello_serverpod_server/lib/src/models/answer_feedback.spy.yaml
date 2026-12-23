@@ -1,0 +1,13 @@
+class: AnswerFeedback
+table: answer_feedback
+fields:
+  sessionId: int
+  question: String
+  transcript: String
+  score: int
+  strengths: String
+  improve: String
+  betterAnswer: String
+indexes:
+  answer_feedback_session_idx:
+    fields: sessionId
