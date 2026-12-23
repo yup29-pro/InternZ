@@ -97,47 +97,9 @@ flowchart LR
 
 ## 🏗️ 2. Core Architecture Diagram (Serverpod at the Center)
 
-```mermaid
-flowchart TB
-    subgraph Client ["📱 Flutter Mobile App (Vivo V2065 / Android)"]
-        UI["UI Layer\nSplash · Home · Feed · Job Detail · Train · Profile"]
-        STT["speech_to_text\nLive Voice Transcription"]
-        Local["image_picker + shared_preferences\nPersistent Avatar"]
-        Launch["url_launcher\nExternal Careers & Project Links"]
-    end
-
-    subgraph Serverpod ["⚡ Serverpod Monolith (Deployed on Serverpod Cloud)"]
-        RPC["Type-Safe RPC Layer\nhello_serverpod_client"]
-        Auth["Serverpod Auth / IDP\nOTP Verification (Server Logs)"]
-        JobsEP["jobs / feed Endpoint\nAuto-Seed INR Roles & Per-Job applyUrl"]
-        ProfileEP["profile Endpoint\nTarget Roles · Skills · Projects JSON CRUD"]
-        InterviewEP["interview Endpoint\nTopic Questions · Honest Scoring · XP"]
-        Secrets["scloud Environment Secrets\nGemini API Key & Prod Config"]
-    end
-
-    subgraph Data ["🗄️ Cloud Database & External Services"]
-        PG[("Managed PostgreSQL\n(Serverpod Cloud)\nUsers · Jobs · Applications · Sessions · Stats")]
-        Gemini["Google Gemini API\nTranscript Grading & Feedback"]
-        Careers["Company Careers Pages\nRazorpay · Thales · Cisco · Palo Alto"]
-    end
-
-    UI <-->|"Strongly Typed Dart RPC"| RPC
-    STT --> UI
-    UI --> Local
-    UI -->|"Open applyUrl / project link"| Launch --> Careers
-
-    RPC --> Auth
-    RPC --> JobsEP
-    RPC --> ProfileEP
-    RPC --> InterviewEP
-    Secrets --> InterviewEP
-
-    Auth <--> PG
-    JobsEP <--> PG
-    ProfileEP <--> PG
-    InterviewEP <--> PG
-    InterviewEP <-->|"Server-Side Evaluation"| Gemini
-```
+<p align="center">
+  <img src="visuals/InternZ%20-%20Core-Serverpod-%20Architecture.png" alt="InternZ! Core Serverpod Architecture" width="100%" />
+</p>
 
 ---
 
