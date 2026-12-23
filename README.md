@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/internz_app_icon.png" alt="InternZ! Logo" width="110" />
+  <img src="visuals/internz_app_icon.png" alt="InternZ! Logo" width="110" />
 </p>
 
 <h1 align="center">InternZ!</h1>
@@ -22,25 +22,25 @@
 
 | # | Screen | Preview | What It Does |
 | :---: | :--- | :---: | :--- |
-| **1** | **Splash Screen** | <img src="docs/images/Splash_Screen.png" width="160" /> | Animated dark-mode launch screen with a spinning violet-to-lime ring while Serverpod checks auth state. |
-| **2** | **Onboarding 1** | <img src="docs/images/Onboarding_Screen1.png" width="160" /> | Introduces the **skills-over-scores** philosophy and project-first matching. |
-| **3** | **Onboarding 2** | <img src="docs/images/Onboarding_Screen2.png" width="160" /> | Highlights personalized internship feeds tailored to a student's real tech stack. |
-| **4** | **Onboarding 3** | <img src="docs/images/Onboarding_Screen3.png" width="160" /> | Previews AI-powered voice mock interviews built straight from job listings. |
-| **5** | **Login** | <img src="docs/images/Login.png" width="160" /> | Authenticates returning users via Serverpod Auth / IDP with session sync to PostgreSQL. |
-| **6** | **Sign Up** | <img src="docs/images/Signup.png" width="160" /> | Creates new student accounts with OTP verification logged server-side in Serverpod. |
-| **7** | **Home** | <img src="docs/images/Home.png" width="160" /> | Central dashboard showing live **Readiness Score**, **XP**, **Streak**, top matches, and application tracker. |
-| **8** | **Feed** | <img src="docs/images/Feed.png" width="160" /> | Dynamically seeded Indian tech & cybersecurity internships with real **INR stipends** and filter pills. |
-| **9** | **Job Description** | <img src="docs/images/Job_Descrption.png" width="160" /> | Full role breakdown with external **Apply** redirect (`url_launcher`) and **Practice for this role** trigger. |
-| **10** | **Train** | <img src="docs/images/Tain.png" width="160" /> | Pick real profile skills/roles, add custom topics, launch mocks from **Saved roles**, and review past sessions. |
-| **11** | **Voice Interview** | <img src="docs/images/Vocie_Interview.png" width="160" /> | Topic- and role-specific interview prompt screen with difficulty controls and timer. |
-| **12** | **Voice Interview (STT)** | <img src="docs/images/Voice_Interview(STT).png" width="160" /> | Live on-device speech-to-text transcription capturing spoken answers in real time. |
-| **13** | **Evaluation Buffer** | <img src="docs/images/Evaluation_Preview.png" width="160" /> | Animated Gemini AI orbital loader with live step-by-step progress while the server evaluates answers. |
-| **14** | **Feedback Summary** | <img src="docs/images/Feedback.png" width="160" /> | Honest per-question scoring, strengths/improvements breakdown, **XP** calculation, and readiness update. |
-| **15** | **Profile** | <img src="docs/images/Profile.png" width="160" /> | Persistent avatar, **Target Roles**, **Skills**, full **Projects CRUD** (with external links), and dynamic badges. |
+| **1** | **Splash Screen** | <img src="visuals/Splash_Screen.png" width="160" /> | Animated dark-mode launch screen with a spinning violet-to-lime ring while Serverpod checks auth state. |
+| **2** | **Onboarding 1** | <img src="visuals/Onboarding_Screen1.png" width="160" /> | Introduces the **skills-over-scores** philosophy and project-first matching. |
+| **3** | **Onboarding 2** | <img src="visuals/Onboarding_Screen2.png" width="160" /> | Highlights personalized internship feeds tailored to a student's real tech stack. |
+| **4** | **Onboarding 3** | <img src="visuals/Onboarding_Screen3.png" width="160" /> | Previews AI-powered voice mock interviews built straight from job listings. |
+| **5** | **Login** | <img src="visuals/Login.png" width="160" /> | Authenticates returning users via Serverpod Auth / IDP with session sync to PostgreSQL. |
+| **6** | **Sign Up** | <img src="visuals/Signup.png" width="160" /> | Creates new student accounts with OTP verification logged server-side in Serverpod. |
+| **7** | **Home** | <img src="visuals/Home.png" width="160" /> | Central dashboard showing live **Readiness Score**, **XP**, **Streak**, top matches, and application tracker. |
+| **8** | **Feed** | <img src="visuals/Feed.png" width="160" /> | Dynamically seeded Indian tech & cybersecurity internships with real **INR stipends** and filter pills. |
+| **9** | **Job Description** | <img src="visuals/Job_Descrption.png" width="160" /> | Full role breakdown with external **Apply** redirect (`url_launcher`) and **Practice for this role** trigger. |
+| **10** | **Train** | <img src="visuals/Train.png" width="160" /> | Pick real profile skills/roles, add custom topics, launch mocks from **Saved roles**, and review past sessions. |
+| **11** | **Voice Interview** | <img src="visuals/Vocie_Interview.png" width="160" /> | Topic- and role-specific interview prompt screen with difficulty controls and timer. |
+| **12** | **Voice Interview (STT)** | <img src="visuals/Voice_Interview(STT).png" width="160" /> | Live on-device speech-to-text transcription capturing spoken answers in real time. |
+| **13** | **Evaluation Buffer** | <img src="visuals/Evaluation_Preview.png" width="160" /> | Animated Gemini AI orbital loader with live step-by-step progress while the server evaluates answers. |
+| **14** | **Feedback Summary** | <img src="visuals/Feedback.png" width="160" /> | Honest per-question scoring, strengths/improvements breakdown, **XP** calculation, and readiness update. |
+| **15** | **Profile** | <img src="visuals/Profile.png" width="160" /> | Persistent avatar, **Target Roles**, **Skills**, full **Projects CRUD** (with external links), and dynamic badges. |
 
 ### Full UI/UX Canvas
 <p align="center">
-  <img src="docs/images/UI-UX.png" alt="InternZ! Full UI/UX System" width="100%" />
+  <img src="visuals/UI-UX.png" alt="InternZ! Full UI/UX System" width="100%" />
 </p>
 
 > **Demo Video:** *Coming soon — walkthrough video will be linked here after upload.*
