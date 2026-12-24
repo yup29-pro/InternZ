@@ -102,7 +102,7 @@ flowchart LR
 ## 🏗️ 2. Core Architecture Diagram (Serverpod at the Center)
 
 <p align="center">
-  <img src="visuals/InternZ%20-%20Core-Serverpod-%20Architecture.png" alt="InternZ! Core Serverpod Architecture" width="100%" />
+  <img src="visuals/Core-Serverpod-%20Architecture.png" alt="InternZ! Core Serverpod Architecture" width="100%" />
 </p>
 
 ---
