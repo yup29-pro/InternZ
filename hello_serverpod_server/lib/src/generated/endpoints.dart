@@ -17,6 +17,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import '../auth/firebase_idp_endpoint.dart' as _i1dggdgn;
 import '../endpoints/email_idp_endpoint.dart' as _ilutrrxn;
 import '../endpoints/interview_endpoint.dart' as _ij6t2dmr;
 import '../endpoints/jobs_endpoint.dart' as _iu8dkase;
@@ -37,6 +38,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'firebaseIdp': _i1dggdgn.FirebaseIdpEndpoint()
+        ..initialize(
+          server,
+          'firebaseIdp',
+          null,
+        ),
       'emailIdp': _ilutrrxn.EmailIdpEndpoint()
         ..initialize(
           server,
@@ -74,6 +81,43 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['firebaseIdp'] = _is.EndpointConnector(
+      name: 'firebaseIdp',
+      endpoint: endpoints['firebaseIdp']!,
+      methodConnectors: {
+        'login': _is.MethodConnector(
+          name: 'login',
+          params: {
+            'idToken': _is.ParameterDescription(
+              name: 'idToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['firebaseIdp'] as _i1dggdgn.FirebaseIdpEndpoint)
+                      .login(
+                        session,
+                        idToken: params['idToken'],
+                      ),
+        ),
+        'hasAccount': _is.MethodConnector(
+          name: 'hasAccount',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['firebaseIdp'] as _i1dggdgn.FirebaseIdpEndpoint)
+                      .hasAccount(session),
+        ),
+      },
+    );
     connectors['emailIdp'] = _is.EndpointConnector(
       name: 'emailIdp',
       endpoint: endpoints['emailIdp']!,
@@ -267,6 +311,25 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async => (endpoints['interview'] as _ij6t2dmr.InterviewEndpoint)
                   .getSessions(session),
+        ),
+        'getSessionFeedback': _is.MethodConnector(
+          name: 'getSessionFeedback',
+          params: {
+            'sessionId': _is.ParameterDescription(
+              name: 'sessionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['interview'] as _ij6t2dmr.InterviewEndpoint)
+                  .getSessionFeedback(
+                    session,
+                    params['sessionId'],
+                  ),
         ),
         'startSession': _is.MethodConnector(
           name: 'startSession',

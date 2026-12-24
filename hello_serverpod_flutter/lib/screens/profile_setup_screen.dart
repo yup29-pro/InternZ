@@ -81,7 +81,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         linksJson: jsonEncode(<String, String>{}),
         profileComplete: true,
       );
-      await client.profile.saveProfile(profile);
+      await client.profile
+          .saveProfile(profile)
+          .timeout(const Duration(seconds: 15));
       if (!mounted) return;
       widget.onComplete(context);
     } catch (e) {
@@ -452,10 +454,19 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: const StadiumBorder(),
                   ),
-                  child: Text(
-                    'Continue',
-                    style: AppTypography.labelLg(color: AppColors.onLime),
-                  ),
+                  child: _isSaving
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.onLime,
+                          ),
+                        )
+                      : Text(
+                          'Continue',
+                          style: AppTypography.labelLg(color: AppColors.onLime),
+                        ),
                 ),
               ),
             ),

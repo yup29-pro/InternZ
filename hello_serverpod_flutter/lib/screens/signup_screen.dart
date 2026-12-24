@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
@@ -46,30 +47,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (client.authSessionManager.isAuthenticated) {
         await client.authSessionManager.signOutDevice();
       }
-      final accountRequestId = await client.emailIdp.startRegistration(
+      final credential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
-      );
-      if (!mounted) return;
-
-      final code = await _promptVerificationCode(email);
-      if (code == null || code.isEmpty) {
-        setState(() => _isLoading = false);
-        return;
-      }
-
-      final registrationToken = await client.emailIdp.verifyRegistrationCode(
-        accountRequestId: accountRequestId,
-        verificationCode: code,
-      );
-
-      final authSuccess = await client.emailIdp.finishRegistration(
-        registrationToken: registrationToken,
         password: password,
       );
+      await credential.user?.updateDisplayName(name);
+      final idToken = await credential.user?.getIdToken();
+      if (idToken == null || idToken.isEmpty) {
+        throw Exception('Could not retrieve Firebase ID token.');
+      }
+
+      final authSuccess = await client.firebaseIdp.login(idToken: idToken);
       await client.authSessionManager.updateSignedInUser(authSuccess);
 
       if (!mounted) return;
       widget.onSuccess(context, name);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      final message = switch (e.code) {
+        'email-already-in-use' => 'An account already exists for that email.',
+        'weak-password' => 'Password is too weak (use at least 8 characters).',
+        'invalid-email' => 'Please enter a valid email address.',
+        _ => e.message ?? 'Sign up failed.',
+      };
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            message,
+            style: AppTypography.bodyMd(color: AppColors.text),
+          ),
+          backgroundColor: AppColors.surfaceContainerHigh,
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

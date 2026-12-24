@@ -15,11 +15,15 @@ class FeedbackSummaryScreen extends StatefulWidget {
     required this.roleTitle,
     this.difficulty = 'Medium',
     this.answers = const [],
+    this.existingSessionId,
+    this.existingScore,
   });
 
   final String roleTitle;
   final String difficulty;
   final List<RecordedAnswer> answers;
+  final int? existingSessionId;
+  final int? existingScore;
 
   @override
   State<FeedbackSummaryScreen> createState() => _FeedbackSummaryScreenState();
@@ -67,6 +71,27 @@ class _FeedbackSummaryScreenState extends State<FeedbackSummaryScreen>
   }
 
   Future<void> _evaluateSession() async {
+    if (widget.existingSessionId != null) {
+      try {
+        final existing = await client.interview.getSessionFeedback(
+          widget.existingSessionId!,
+        );
+        if (!mounted) return;
+        setState(() {
+          _feedbacks = existing;
+          _overallScore = widget.existingScore ?? 0;
+          _loading = false;
+        });
+      } catch (e) {
+        if (!mounted) return;
+        setState(() {
+          _error = '$e';
+          _loading = false;
+        });
+      }
+      return;
+    }
+
     try {
       final session = await client.interview.startSession(
         widget.roleTitle,

@@ -11,6 +11,8 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hello_serverpod_client/src/protocol/answer_feedback.dart'
+    as _imuqhi5d;
 import 'package:hello_serverpod_client/src/protocol/application.dart'
     as _ifw1wan2;
 import 'package:hello_serverpod_client/src/protocol/ideas/idea.dart'
@@ -68,6 +70,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ivxemw1j.UserStats?>,
           _isc.getType<List<String>>,
           _isc.getType<List<_i29j3g29.InterviewSession>>,
+          _isc.getType<List<_imuqhi5d.AnswerFeedback>>,
           _isc.getType<List<String>>,
           _isc.getType<List<_i7n9vlb8.Job>>,
           _isc.getType<List<_ifw1wan2.Application>>,
@@ -162,6 +165,12 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_i29j3g29.InterviewSession>) {
       return (data as List)
               .map((e) => deserialize<_i29j3g29.InterviewSession>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_imuqhi5d.AnswerFeedback>) {
+      return (data as List)
+              .map((e) => deserialize<_imuqhi5d.AnswerFeedback>(e))
               .toList()
           as T;
     }

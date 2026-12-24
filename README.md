@@ -6,7 +6,9 @@
 
 <p align="center">
   <strong>Skills over scores.</strong><br/>
-  A skill-matched internship discovery and AI voice mock-interview app built with Flutter, Serverpod Cloud, PostgreSQL, and Gemini.
+  A skill-matched internship discovery and AI voice mock-interview app built with Flutter, Serverpod Cloud, PostgreSQL, and Gemini.<br/>
+  <strong>Live Web App (Serverpod Cloud):</strong> https://internz-yashwanth.serverpod.space<br/>
+  <strong>API URL:</strong> https://internz-yashwanth.api.serverpod.space
 </p>
 
 <p align="center">
@@ -33,7 +35,7 @@
 </p>
 
 ### 2. Authentication (Login & Sign Up)
-*Serverpod Auth / IDP email-password login and OTP-verified registration backed by PostgreSQL.*
+*Firebase Auth (Email/Password, project `internz-54230`) bridged to Serverpod's `FirebaseIdpEndpoint` (`serverpod_auth_idp_server`) so every backend call runs under an authenticated Serverpod session tied to PostgreSQL (no OTP required).*
 
 <p align="center">
   <img src="visuals/Login.png" width="200" />
@@ -41,7 +43,7 @@
 </p>
 
 ### 3. Home Dashboard, Internship Feed & Job Detail
-*Central dashboard with live **Readiness Score**, **XP**, **Streak**, and **Application Tracker**, paired with India-focused INR internship listings, dynamic filters, and direct company **Apply** redirects.*
+*Central dashboard with live **Readiness Score**, **XP**, **Streak**, and **Application Tracker**, paired with India-focused INR internship listings, dynamic filters, and direct company **Apply** redirects. Application Tracker counts (`saved`, `applied`, `interview`, `offer`) sync directly from PostgreSQL `Application` rows.*
 
 <p align="center">
   <img src="visuals/Home.png" width="200" />
@@ -50,7 +52,7 @@
 </p>
 
 ### 4. Train, Voice Mock Interview & Gemini Evaluation
-*Pick profile roles/skills or custom topics, launch mocks from Saved roles, transcribe answers live with on-device STT, and receive honest Gemini AI scoring and XP updates.*
+*Pick profile roles/skills or custom topics, transcribe answers live with on-device STT, and receive honest Gemini AI scoring and XP updates. Saved jobs from the Feed automatically sync into the **SAVED FROM FEED** section on the Train screen to launch tailored mocks, and **PAST SESSIONS** rows are tappable to load saved `AnswerFeedback` rows into `FeedbackSummaryScreen`.*
 
 <p align="center">
   <img src="visuals/Train.png" width="150" />
@@ -71,6 +73,8 @@
 <p align="center">
   <img src="visuals/UI-UX.png" alt="InternZ! Full UI/UX System" width="100%" />
 </p>
+
+*On wide web/desktop screens, the Flutter Web build renders inside a centered responsive 430×900 mobile phone frame while staying full-screen on physical Android devices (Vivo V2065). The Serverpod client uses a 45s connection timeout to handle Serverpod Cloud cold starts smoothly.*
 
 > **Demo Video:** *Coming soon — walkthrough video will be linked here after upload.*
 
@@ -109,7 +113,7 @@ Serverpod is the single type-safe Dart backbone powering **InternZ!**:
 
 - **Compile-Time Safe APIs:** Models defined in `.spy.yaml` auto-generate `hello_serverpod_client`, eliminating manual JSON parsing and REST contract drift.
 - **Managed Cloud PostgreSQL & Migrations:** Schema updates are versioned via Serverpod migrations and hosted automatically alongside the server on Serverpod Cloud (`scloud`).
-- **Built-In Auth & Secret Management:** OTP-based identity management links every session to a PostgreSQL user record, while API keys (like Gemini) stay safely inside `scloud` environment secrets—never inside the APK.
+- **Firebase IDP Bridge & Secret Management:** Firebase Auth exchanges ID tokens with Serverpod's `FirebaseIdpEndpoint` (`serverpod_auth_idp_server`) so every session links to a PostgreSQL user record, while API keys (like Gemini) stay safely inside `scloud` environment secrets—never inside the APK.
 - **Full-Stack Dart:** Sharing one language across `hello_serverpod_flutter` and `hello_serverpod_server` keeps iteration fast and clean.
 
 ---
@@ -123,7 +127,7 @@ Serverpod is the single type-safe Dart backbone powering **InternZ!**:
 | **Cloud Hosting** | Serverpod Cloud (`scloud`) | Hosted backend server, managed PostgreSQL, production secrets |
 | **Database** | PostgreSQL | Stores users, jobs, applications, profiles, projects, mock sessions, XP, streaks |
 | **Schema / ORM** | Serverpod `.spy.yaml` + Migrations | Versioned database tables and automatic migrations |
-| **Auth** | Serverpod Auth / IDP | Login, signup, OTP verification (captured in server logs), session persistence |
+| **Auth** | Firebase Auth + Serverpod IDP | Email/password sign-in (`internz-54230`) bridged to `FirebaseIdpEndpoint` (`serverpod_auth_idp_server`), session persistence |
 | **AI Layer** | Google Gemini API | Server-side interview answer evaluation, honest scoring, and feedback |
 | **Voice Capture** | `speech_to_text` | On-device real-time speech-to-text during mock interviews |
 | **External Links** | `url_launcher` | Opens company careers (`applyUrl`) and user project links externally |

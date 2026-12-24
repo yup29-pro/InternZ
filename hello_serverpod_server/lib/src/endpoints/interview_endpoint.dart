@@ -21,6 +21,18 @@ class InterviewEndpoint extends Endpoint {
     );
   }
 
+  /// Returns saved [AnswerFeedback] rows for a given [sessionId].
+  Future<List<AnswerFeedback>> getSessionFeedback(
+    Session session,
+    int sessionId,
+  ) async {
+    return AnswerFeedback.db.find(
+      session,
+      where: (t) => t.sessionId.equals(sessionId),
+      orderBy: (t) => t.id.asc(),
+    );
+  }
+
   /// Creates an [InterviewSession] and returns the created session.
   Future<InterviewSession> startSession(
     Session session,

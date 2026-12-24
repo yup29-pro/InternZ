@@ -32,6 +32,34 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
 
+/// Exposes Serverpod's Firebase identity provider endpoints.
+/// {@category Endpoint}
+class EndpointFirebaseIdp extends _iaic.EndpointFirebaseIdpBase {
+  EndpointFirebaseIdp(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'firebaseIdp';
+
+  /// Validates a Firebase ID token and either logs in the associated user or
+  /// creates a new user account if the Firebase account ID is not yet known.
+  ///
+  /// If a new user is created an associated [UserProfile] is also created.
+  @override
+  _ida.Future<_iacc.AuthSuccess> login({required String idToken}) =>
+      caller.callServerEndpoint<_iacc.AuthSuccess>(
+        'firebaseIdp',
+        'login',
+        {'idToken': idToken},
+      );
+
+  @override
+  _ida.Future<bool> hasAccount() => caller.callServerEndpoint<bool>(
+    'firebaseIdp',
+    'hasAccount',
+    {},
+  );
+}
+
 /// Exposes Serverpod's email/password identity provider endpoints.
 /// {@category Endpoint}
 class EndpointEmailIdp extends _iaic.EndpointEmailIdpBase {
@@ -233,6 +261,15 @@ class EndpointInterview extends _isc.EndpointRef {
         'getSessions',
         {},
       );
+
+  /// Returns saved [AnswerFeedback] rows for a given [sessionId].
+  _ida.Future<List<_imuqhi5d.AnswerFeedback>> getSessionFeedback(
+    int sessionId,
+  ) => caller.callServerEndpoint<List<_imuqhi5d.AnswerFeedback>>(
+    'interview',
+    'getSessionFeedback',
+    {'sessionId': sessionId},
+  );
 
   /// Creates an [InterviewSession] and returns the created session.
   _ida.Future<_i29j3g29.InterviewSession> startSession(
@@ -486,6 +523,8 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        );
 
+  late final EndpointFirebaseIdp firebaseIdp = EndpointFirebaseIdp(this);
+
   late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
 
   late final EndpointInterview interview = EndpointInterview(this);
@@ -503,6 +542,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'firebaseIdp': firebaseIdp,
     'emailIdp': emailIdp,
     'interview': interview,
     'jobs': jobs,

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:serverpod/serverpod.dart' hide Serverpod;
 import 'package:serverpod_auth_idp_server/core.dart';
 import 'package:serverpod_auth_idp_server/providers/email.dart';
+import 'package:serverpod_auth_idp_server/providers/firebase.dart';
 import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
 import 'src/cache_busting.dart';
@@ -50,6 +51,7 @@ void run(List<String> args) async {
           );
         },
       ),
+      FirebaseIdpConfigFromPasswords(),
     ],
   );
 

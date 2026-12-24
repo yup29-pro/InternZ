@@ -1,3 +1,6 @@
+firebaseIdp:
+  - login:
+  - hasAccount:
 emailIdp:
   - login:
   - startRegistration:
@@ -9,6 +12,7 @@ emailIdp:
   - hasAccount:
 interview:
   - getSessions:
+  - getSessionFeedback:
   - startSession:
   - getQuestions:
   - submitAnswer:

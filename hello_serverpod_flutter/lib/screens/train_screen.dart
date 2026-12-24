@@ -4,6 +4,7 @@ import 'package:hello_serverpod_client/hello_serverpod_client.dart';
 import '../client.dart';
 import '../theme/app_theme.dart';
 import 'feed_screen.dart';
+import 'feedback_summary_screen.dart';
 import 'job_detail_screen.dart';
 import 'live_voice_interview_screen.dart';
 
@@ -12,10 +13,10 @@ class TrainScreen extends StatefulWidget {
   const TrainScreen({super.key});
 
   @override
-  State<TrainScreen> createState() => _TrainScreenState();
+  State<TrainScreen> createState() => TrainScreenState();
 }
 
-class _TrainScreenState extends State<TrainScreen> {
+class TrainScreenState extends State<TrainScreen> {
   static const List<String> _difficulties = ['Easy', 'Medium', 'Hard'];
   static const List<int> _questionCounts = [3, 5, 8];
 
@@ -33,6 +34,8 @@ class _TrainScreenState extends State<TrainScreen> {
     super.initState();
     _loadTrainData();
   }
+
+  Future<void> reload() => _loadTrainData();
 
   Future<void> _loadTrainData() async {
     try {
@@ -58,10 +61,7 @@ class _TrainScreenState extends State<TrainScreen> {
           if (j.id != null) j.id!: j,
       };
       final savedOrApplied = apps
-          .where((a) {
-            final s = a.status.toLowerCase();
-            return s == 'saved' || s == 'applied';
-          })
+          .where((a) => a.status.toLowerCase() == 'saved')
           .map((a) => jobsById[a.jobId])
           .whereType<Job>()
           .toList();
@@ -253,7 +253,7 @@ class _TrainScreenState extends State<TrainScreen> {
                   if (_savedJobs.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.gutterXl),
                     Text(
-                      'SAVED ROLES',
+                      'SAVED FROM FEED',
                       style: AppTypography.monoSm(color: AppColors.muted),
                     ),
                     const SizedBox(height: AppSpacing.gutterSm),
@@ -458,7 +458,22 @@ class _TrainScreenState extends State<TrainScreen> {
                     )
                   else
                     ..._pastSessions.map(
-                      (session) => Container(
+                      (session) => GestureDetector(
+                        onTap: session.id == null
+                            ? null
+                            : () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => FeedbackSummaryScreen(
+                                      roleTitle: session.roleTitle,
+                                      difficulty: session.difficulty,
+                                      existingSessionId: session.id,
+                                      existingScore: session.overallScore,
+                                    ),
+                                  ),
+                                );
+                              },
+                        child: Container(
                         margin: const EdgeInsets.only(
                           bottom: AppSpacing.gutterSm,
                         ),
@@ -499,6 +514,7 @@ class _TrainScreenState extends State<TrainScreen> {
                           ],
                         ),
                       ),
+                    ),
                     ),
                 ],
               ),

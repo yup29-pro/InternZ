@@ -22,7 +22,10 @@ const _defaultServerUrl = String.fromEnvironment(
 late final Client client;
 
 Future<void> initializeClient() async {
-  client = Client(_defaultServerUrl)
+  client = Client(
+    _defaultServerUrl,
+    connectionTimeout: const Duration(seconds: 45),
+  )
     ..connectivityMonitor = FlutterConnectivityMonitor()
     ..authSessionManager = FlutterAuthSessionManager();
   await client.authSessionManager.initialize();

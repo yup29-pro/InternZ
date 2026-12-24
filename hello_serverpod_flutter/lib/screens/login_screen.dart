@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 
@@ -38,14 +39,32 @@ class _LogInScreenState extends State<LogInScreen> {
     setState(() => _isLoading = true);
 
     try {
-      final authSuccess = await client.emailIdp.login(
+      final credential =
+          await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text,
       );
+      final idToken = await credential.user?.getIdToken();
+      if (idToken == null || idToken.isEmpty) {
+        throw Exception('Could not retrieve Firebase ID token.');
+      }
+
+      final authSuccess = await client.firebaseIdp.login(idToken: idToken);
       await client.authSessionManager.updateSignedInUser(authSuccess);
 
       if (!mounted) return;
       widget.onSuccess(context);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      final message = switch (e.code) {
+        'user-not-found' ||
+        'wrong-password' ||
+        'invalid-credential' =>
+          'Invalid email or password.',
+        'invalid-email' => 'Please enter a valid email address.',
+        _ => e.message ?? 'Log in failed.',
+      };
+      _showStubMessage(message);
     } catch (e) {
       if (!mounted) return;
       _showStubMessage('Log in failed: $e');

@@ -11,6 +11,8 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hello_serverpod_server/src/generated/answer_feedback.dart'
+    as _i8x7z0q0;
 import 'package:hello_serverpod_server/src/generated/application.dart'
     as _izga00pe;
 import 'package:hello_serverpod_server/src/generated/ideas/idea.dart'
@@ -68,6 +70,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ivxemw1j.UserStats?>,
           _is.getType<List<String>>,
           _is.getType<List<_i7bfchev.InterviewSession>>,
+          _is.getType<List<_i8x7z0q0.AnswerFeedback>>,
           _is.getType<List<String>>,
           _is.getType<List<_ib7scrz2.Job>>,
           _is.getType<List<_izga00pe.Application>>,
@@ -657,6 +660,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_i7bfchev.InterviewSession>) {
       return (data as List)
               .map((e) => deserialize<_i7bfchev.InterviewSession>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i8x7z0q0.AnswerFeedback>) {
+      return (data as List)
+              .map((e) => deserialize<_i8x7z0q0.AnswerFeedback>(e))
               .toList()
           as T;
     }

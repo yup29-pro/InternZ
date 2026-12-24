@@ -22,6 +22,7 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _currentIndex = 0;
   final GlobalKey<_HomeScreenState> _homeKey = GlobalKey<_HomeScreenState>();
+  final GlobalKey<TrainScreenState> _trainKey = GlobalKey<TrainScreenState>();
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class _MainShellState extends State<MainShell> {
             onStartPractice: () => setState(() => _currentIndex = 2),
           ),
           const FeedScreen(),
-          const TrainScreen(),
+          TrainScreen(key: _trainKey),
           const ProfileScreen(),
         ],
       ),
@@ -56,6 +57,8 @@ class _MainShellState extends State<MainShell> {
             setState(() => _currentIndex = index);
             if (index == 0) {
               _homeKey.currentState?._loadDashboard();
+            } else if (index == 2) {
+              _trainKey.currentState?.reload();
             }
           },
           type: BottomNavigationBarType.fixed,
